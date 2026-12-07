@@ -1,5 +1,4 @@
-import { NOTES, WHITE_SEMI, BLACK_KEYS, CLEFS, type Clef } from './notes.js';
-import { symbolOf } from './accidentals.js';
+import { NOTES, WHITE_SEMI, BLACK_KEYS, CLEFS, symbolOf, type Clef } from './notes.js';
 import type { Question } from './staff2.js';
 
 export const targetSemi = (question: Question): number => {

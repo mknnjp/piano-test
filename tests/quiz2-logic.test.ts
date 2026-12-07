@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { makeQueue, accQuestion, sameQ, halfAndHalf } from '../src/lib/quiz2-logic.js';
-import { accidentalOf } from '../src/lib/accidentals.js';
+import { accidentalOf } from '../src/lib/notes.js';
 import { ROUND } from '../src/lib/staff2.js';
 
 // 決定的な疑似乱数（LCG）

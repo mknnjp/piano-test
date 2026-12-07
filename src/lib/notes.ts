@@ -206,3 +206,19 @@ export const FLAT_STEP = 17;        // 並べる間隔(px)
 export const KEY_SEMI: Record<string, number> = {
   a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12,
 };
+
+// ---------- 調号の判定 ----------
+
+export type AccidentalSign = -1 | 0 | 1;
+
+// key: +n なら♯がn個、-n なら♭がn個、0 は調号なし
+export const accidentalOf = (key: number, noteIndex: number): AccidentalSign => {
+  const letter = NOTES[noteIndex].letter;
+  if (key > 0) return SHARP_ORDER.slice(0, key).includes(letter) ? 1 : 0;
+  if (key < 0) return FLAT_ORDER.slice(0, -key).includes(letter) ? -1 : 0;
+  return 0;
+};
+
+export const symbolOf = (accidental: number): string => {
+  return accidental > 0 ? '♯' : accidental < 0 ? '♭' : '';
+};

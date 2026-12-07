@@ -2,11 +2,10 @@ import { createSVGElement, type SVGAttributes } from './lib/svg.js';
 import { getElement } from './lib/dom.js';
 import { WHOLE_D, SHARP_D, FLAT_D } from './lib/glyphs.js';
 import {
-  CLEFS, NOTES, WHITE_SEMI, BLACK_KEYS, MODES, KEY_SEMI,
+  CLEFS, NOTES, WHITE_SEMI, BLACK_KEYS, MODES, KEY_SEMI, symbolOf,
   SHARP_ORDER, FLAT_ORDER, SHARP_POS, FLAT_POS, SHARP_STEP, FLAT_STEP, MAX_KEY,
   type Clef, type Mode,
 } from './lib/notes.js';
-import { symbolOf } from './lib/accidentals.js';
 import { pointsFor } from './lib/scoring.js';
 import {
   STAFF_SPACING, BOTTOM, FONT_UNIT_PX, GLYPH_MID, ROUND, NOTE_X, STAFF_W,

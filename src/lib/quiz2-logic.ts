@@ -1,26 +1,8 @@
 import { ROUND } from './staff2.js';
-import { MAX_KEY } from './notes.js';
-import { accidentalOf } from './accidentals.js';
+import { MAX_KEY, accidentalOf } from './notes.js';
+import { rand, pick, shuffle, type Rng } from './random.js';
 import type { Question } from './staff2.js';
 import type { Mode } from './notes.js';
-
-export type Rng = () => number;
-
-export const rand = (max: number, rng: Rng = Math.random): number => {
-  return Math.floor(rng() * max);
-};
-
-export const pick = <Item>(array: readonly Item[], rng: Rng = Math.random): Item => {
-  return array[rand(array.length, rng)];
-};
-
-export const shuffle = <Item>(array: Item[], rng: Rng = Math.random): Item[] => {
-  for (let i = array.length - 1; i > 0; i--) {
-    const j = rand(i + 1, rng);
-    [array[i], array[j]] = [array[j], array[i]];
-  }
-  return array;
-};
 
 export const halfAndHalf = (rng: Rng = Math.random): readonly ('treble' | 'bass')[] => {
   return shuffle(
