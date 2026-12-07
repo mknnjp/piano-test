@@ -5,7 +5,7 @@ import {
   CLEFS, NOTES, WHITE_SEMI, BLACK_KEYS, MODES, KEY_SEMI,
   SHARP_ORDER, FLAT_ORDER, SHARP_POS, FLAT_POS, SHARP_STEP, FLAT_STEP, MAX_KEY,
   type Clef, type Mode,
-} from './lib/notes2.js';
+} from './lib/notes.js';
 import { symbolOf } from './lib/accidentals.js';
 import { pointsFor } from './lib/scoring.js';
 import {

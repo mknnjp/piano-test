@@ -1,4 +1,4 @@
-import { NOTES, WHITE_SEMI, BLACK_KEYS, CLEFS, type Clef } from './notes2.js';
+import { NOTES, WHITE_SEMI, BLACK_KEYS, CLEFS, type Clef } from './notes.js';
 import { symbolOf } from './accidentals.js';
 import type { Question } from './staff2.js';
 

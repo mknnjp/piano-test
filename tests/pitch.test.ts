@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { targetSemi, freqOf, semiName } from '../src/lib/pitch.js';
-import { WHITE_SEMI } from '../src/lib/notes2.js';
+import { WHITE_SEMI } from '../src/lib/notes.js';
 
 describe('targetSemi', () => {
   it('調号なしは白鍵の半音数', () => {

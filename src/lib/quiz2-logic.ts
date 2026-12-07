@@ -1,8 +1,8 @@
 import { ROUND } from './staff2.js';
-import { MAX_KEY } from './notes2.js';
+import { MAX_KEY } from './notes.js';
 import { accidentalOf } from './accidentals.js';
 import type { Question } from './staff2.js';
-import type { Mode } from './notes2.js';
+import type { Mode } from './notes.js';
 
 export type Rng = () => number;
 

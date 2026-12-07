@@ -1,4 +1,4 @@
-import { NOTES, SHARP_ORDER, FLAT_ORDER } from './notes2.js';
+import { NOTES, SHARP_ORDER, FLAT_ORDER } from './notes.js';
 
 export type Accidental = -1 | 0 | 1;
 
