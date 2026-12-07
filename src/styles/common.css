@@ -3,9 +3,14 @@
   color: #1f2937;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   padding: 24px;
+  background: #f8fafc;
 }
 
 .container {
@@ -14,6 +19,17 @@ body {
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+}
+
+/* 一覧・クイズページのリンク（piano_test2.html は .sheet 構成なので影響なし） */
+.container a {
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.container a:hover {
+  text-decoration: underline;
 }
 
 h1 {

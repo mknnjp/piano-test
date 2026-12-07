@@ -1,10 +1,18 @@
 import { createSVGElement } from './svg.js';
 
+// 譜面のインク色（line と clef と音符で共用）
+export const STAFF_INK = '#111827';
+
 export interface StaffLayout {
   lineSpacing: number;
   staffTop: number;
   staffLeft: number;
   staffWidth: number;
+}
+
+export interface StaffLineStyle {
+  stroke?: string;
+  strokeWidth?: number;
 }
 
 export interface ClefOptions {
@@ -14,8 +22,13 @@ export interface ClefOptions {
   fontSize?: number;
 }
 
-export const renderStaffLines = (svg: SVGSVGElement, layout: StaffLayout): void => {
+export const renderStaffLines = (
+  parent: SVGSVGElement | SVGGElement,
+  layout: StaffLayout,
+  style: StaffLineStyle = {}
+): void => {
   const { lineSpacing, staffTop, staffLeft, staffWidth } = layout;
+  const { stroke = STAFF_INK, strokeWidth = 2 } = style;
   for (let i = 0; i < 5; i += 1) {
     const y = staffTop + i * lineSpacing;
     const line = createSVGElement('line', {
@@ -23,10 +36,10 @@ export const renderStaffLines = (svg: SVGSVGElement, layout: StaffLayout): void 
       x2: staffLeft + staffWidth,
       y1: y,
       y2: y,
-      stroke: '#111827',
-      'stroke-width': '2'
+      stroke,
+      'stroke-width': strokeWidth
     });
-    svg.appendChild(line);
+    parent.appendChild(line);
   }
 };
 
@@ -50,7 +63,7 @@ export const renderClef = (svg: SVGSVGElement, options: ClefOptions): void => {
     x,
     y,
     'font-size': String(fontSize),
-    fill: '#111827'
+    fill: STAFF_INK
   });
   clef.textContent = symbol;
   svg.appendChild(clef);
