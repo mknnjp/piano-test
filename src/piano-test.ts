@@ -1,4 +1,5 @@
 import { createSVGElement, type SVGAttributes } from './lib/svg.js';
+import { getElement } from './lib/dom.js';
 import { WHOLE_D, SHARP_D, FLAT_D } from './lib/glyphs.js';
 import {
   CLEFS, NOTES, WHITE_SEMI, BLACK_KEYS, MODES, KEY_SEMI,
@@ -16,13 +17,7 @@ import {
 } from './lib/pitch.js';
 import { makeQueue } from './lib/quiz2-logic.js';
 
-// ---------- DOM helpers ----------
-const queryElement = <TElement extends Element = HTMLElement>(sel: string): TElement => {
-  const element = document.querySelector<TElement>(sel);
-  if (!element) throw new Error(`要素が見つかりません: ${sel}`);
-  return element;
-}
-
+// ---------- DOM ----------
 const createSvg = <TTag extends keyof SVGElementTagNameMap>(
   tag: TTag,
   attrs: SVGAttributes = {},
@@ -33,15 +28,15 @@ const createSvg = <TTag extends keyof SVGElementTagNameMap>(
   return element;
 }
 
-const staffElement = queryElement<SVGSVGElement>('#staff');
-const msgElement = queryElement<HTMLElement>('#msg');
-const keysElement = queryElement<HTMLElement>('#keys');
-const answersElement = queryElement<HTMLOListElement>('#answers');
-const resultElement = queryElement<HTMLElement>('#result');
-const timerElement = queryElement<HTMLElement>('#timer');
-const actionButton = queryElement<HTMLButtonElement>('#action');
-const soundButton = queryElement<HTMLButtonElement>('#sound');
-const hintElement = queryElement<HTMLElement>('#hint');
+const staffElement = getElement<SVGSVGElement>('#staff');
+const msgElement = getElement<HTMLElement>('#msg');
+const keysElement = getElement<HTMLElement>('#keys');
+const answersElement = getElement<HTMLOListElement>('#answers');
+const resultElement = getElement<HTMLElement>('#result');
+const timerElement = getElement<HTMLElement>('#timer');
+const actionButton = getElement<HTMLButtonElement>('#action');
+const soundButton = getElement<HTMLButtonElement>('#sound');
+const hintElement = getElement<HTMLElement>('#hint');
 const modeButtons = [...document.querySelectorAll<HTMLButtonElement>('.mode')];
 const accButtons = [...document.querySelectorAll<HTMLButtonElement>('.acc-toggle')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
