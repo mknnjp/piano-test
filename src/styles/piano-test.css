@@ -35,10 +35,6 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-[hidden] {
-  display: none !important;
-}
-
 .sheet {
   max-width: 560px;
   margin: 0 auto;
@@ -223,9 +219,6 @@ h1 {
 .answers svg {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
 }
 
 .timer {
@@ -245,11 +238,18 @@ h1 {
   padding: 12px 0 18px;
 }
 
-#staff {
+/* 五線譜の SVG（譜面・解答欄・見直し）に共通するサイズ */
+.staff-svg {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
+}
+
+/* 譜面の手書き風テキスト（赤ペンの答え・見直しラベル） */
+.hand-text {
+  font-family: var(--hand);
+  font-weight: 600;
 }
 
 .msg {
@@ -456,11 +456,7 @@ h1 {
 }
 
 .review {
-  display: block;
-  width: 100%;
-  height: auto;
   margin-top: 2px;
-  overflow: visible;
 }
 
 .review-grid {
@@ -468,13 +464,6 @@ h1 {
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 0 14px;
   margin-top: 6px;
-}
-
-.review-grid svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
 }
 
 .action {

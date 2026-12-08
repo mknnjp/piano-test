@@ -1,7 +1,3 @@
-:root {
-  background: #f8fafc;
-}
-
 .container {
   max-width: 880px;
 }
@@ -15,16 +11,6 @@ h1 {
   color: #475569;
   margin-bottom: 24px;
   line-height: 1.6;
-}
-
-.subtitle a {
-  color: #1d4ed8;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.subtitle a:hover {
-  text-decoration: underline;
 }
 
 .score-card {

@@ -1,5 +1,5 @@
 import { createSVGElement } from './lib/svg.js';
-import { renderStaffLines, stepToY, renderClef, type StaffLayout } from './lib/staff.js';
+import { renderStaffLines, stepToY, renderClef, STAFF_INK, type StaffLayout } from './lib/staff.js';
 import { staffData, type StaffDataEntry, type StaffNote } from './lib/notes.js';
 import { getElement } from './lib/dom.js';
 
@@ -24,7 +24,7 @@ const renderNotes = (svg: SVGSVGElement, config: StaffDataEntry): void => {
       cy: y,
       rx: 9,
       ry: 6.5,
-      fill: '#111827'
+      fill: STAFF_INK
     });
     svg.appendChild(head);
 
