@@ -2,6 +2,7 @@ import { createSVGElement } from './lib/svg.js';
 import { renderStaffLines, positionToY, renderClef, type StaffLayout } from './lib/staff.js';
 import { NOTE_POOL, STAFF_CONFIG } from './lib/notes.js';
 import { pickRandomNote, checkAnswer, type QuizNote } from './lib/quiz-logic.js';
+import { getElement } from './lib/dom.js';
 
 interface QuizState {
   currentNote: QuizNote | null;
@@ -13,20 +14,12 @@ const state: QuizState = {
   questionCount: 0
 };
 
-const getElement = <TElement extends Element>(id: string): TElement => {
-  const element = document.getElementById(id);
-  if (!element) {
-    throw new Error(`要素が見つかりません: #${id}`);
-  }
-  return element as unknown as TElement;
-};
-
-const staffElement = getElement<SVGSVGElement>('staff');
-const questionIndex = getElement<HTMLDivElement>('question-index');
-const clefLabel = getElement<HTMLDivElement>('clef-label');
-const status = getElement<HTMLDivElement>('status');
-const answerButtons = getElement<HTMLElement>('answer-buttons');
-const nextButton = getElement<HTMLButtonElement>('next-button');
+const staffElement = getElement<SVGSVGElement>('#staff');
+const questionIndex = getElement<HTMLDivElement>('#question-index');
+const clefLabel = getElement<HTMLDivElement>('#clef-label');
+const status = getElement<HTMLDivElement>('#status');
+const answerButtons = getElement<HTMLElement>('#answer-buttons');
+const nextButton = getElement<HTMLButtonElement>('#next-button');
 
 const STAFF_LAYOUT: StaffLayout = {
   lineSpacing: 16,

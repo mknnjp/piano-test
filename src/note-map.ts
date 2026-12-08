@@ -1,6 +1,7 @@
 import { createSVGElement } from './lib/svg.js';
 import { renderStaffLines, stepToY, renderClef, type StaffLayout } from './lib/staff.js';
 import { staffData, type StaffDataEntry, type StaffNote } from './lib/notes.js';
+import { getElement } from './lib/dom.js';
 
 const STAFF_LAYOUT: StaffLayout = {
   lineSpacing: 18,
@@ -10,14 +11,6 @@ const STAFF_LAYOUT: StaffLayout = {
 };
 
 const LABEL_OFFSET = 24;
-
-const getElement = <TElement extends Element>(id: string): TElement => {
-  const element = document.getElementById(id);
-  if (!element) {
-    throw new Error(`要素が見つかりません: #${id}`);
-  }
-  return element as unknown as TElement;
-};
 
 const renderNotes = (svg: SVGSVGElement, config: StaffDataEntry): void => {
   const noteX = STAFF_LAYOUT.staffLeft + 110;
@@ -60,8 +53,8 @@ const renderList = (listElement: HTMLElement, notes: readonly StaffNote[]): void
 };
 
 staffData.forEach((config) => {
-  const svg = getElement<SVGSVGElement>(config.id);
-  const list = getElement<HTMLElement>(config.listId);
+  const svg = getElement<SVGSVGElement>(`#${config.id}`);
+  const list = getElement<HTMLElement>(`#${config.listId}`);
   renderStaffLines(svg, STAFF_LAYOUT);
   renderClef(svg, {
     symbol: config.clefSymbol,
