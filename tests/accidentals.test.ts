@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { accidentalOf, symbolOf } from '../src/lib/accidentals.js';
+import { accidentalOf, symbolOf } from '../src/lib/notes.js';
 
 describe('accidentalOf', () => {
   it('key=0 は常に0', () => {
