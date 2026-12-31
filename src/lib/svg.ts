@@ -10,3 +10,14 @@ export const createSVGElement = <Tag extends keyof SVGElementTagNameMap>(
   });
   return element;
 };
+
+// 親要素への append まで行う版（piano-test の SVG 生成で使用）
+export const createSvg = <TTag extends keyof SVGElementTagNameMap>(
+  tag: TTag,
+  attrs: SVGAttributes = {},
+  parent?: Element,
+): SVGElementTagNameMap[TTag] => {
+  const element = createSVGElement(tag, attrs);
+  if (parent) parent.appendChild(element);
+  return element;
+};
